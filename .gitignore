@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Config mit echten Zugangsdaten
+config.yaml
+config.ini.old
+
+# Test/Coverage
+.coverage
+.pytest_cache/
+
+# IDE / Tools
+.claude/
+.idea/
+.vscode/
+*.swp
+
+# Fremdcode-Referenz
+libmbus-ref/
+
+# Sonstiges
+Zählerstände.html

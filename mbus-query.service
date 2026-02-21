@@ -1,0 +1,15 @@
+[Unit]
+Description=M-Bus Meter Query Service
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Pfade an die eigene Installation anpassen:
+ExecStart=/path/to/venv/bin/python /path/to/mbus_service.py
+WorkingDirectory=/path/to/mbus-query
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,71 @@
+mysql:
+  enabled: true
+  host: localhost
+  port: 3306
+  user: mbus
+  password: CHANGEME
+  database: mbus
+
+influxdb:
+  enabled: true
+  host: localhost
+  port: 8086
+  database: mbus
+
+api:
+  enabled: true
+  url: https://example.com/api/mbus/import/
+  secret: YOUR_API_SECRET_HERE
+
+mqtt:
+  enabled: false
+  broker: localhost
+  port: 1883
+  username: ""
+  password: ""
+  topic_prefix: mbus
+  ha_discovery: true
+  ha_discovery_prefix: homeassistant
+
+# =============================================================================
+# Zähler-Konfiguration
+#
+# Jeder Eintrag beschreibt einen M-Bus Zähler an einem TCP/IP Gateway.
+# - name:          Eindeutiger interner Name
+# - display_name:  Anzeigename (für MQTT/Home Assistant)
+# - host:          Hostname/IP des M-Bus TCP Gateways
+# - port:          TCP-Port des Gateways
+# - address:       M-Bus Primäradresse des Zählers (1-250)
+# - interval:      Abfrageintervall (z.B. 1min, 5min, 1h, 2h)
+# - haus:          Gebäude-Kennung (für Gruppierung/Tags)
+# - type:          Optional: Zählertyp-Override (zri, itr, acw).
+#                  Ohne Angabe wird der Typ automatisch erkannt.
+# =============================================================================
+
+meters:
+  # --- Wärmemengenzähler (ZRI) ---
+  - name: wmz_heizung
+    display_name: "WMZ Heizung"
+    host: mbus-gateway-1.local
+    port: 8099
+    address: 4
+    interval: 1min
+    haus: haus1
+
+  # --- Wärmemengenzähler (ITR/Allmess) ---
+  - name: wmz_wohnung
+    display_name: "WMZ Wohnung"
+    host: mbus-gateway-2.local
+    port: 8099
+    address: 80
+    interval: 1min
+    haus: haus2
+
+  # --- Warmwasserzähler (ACW) ---
+  - name: ww_wohnung
+    display_name: "WW Wohnung"
+    host: mbus-gateway-1.local
+    port: 8099
+    address: 150
+    interval: 2h
+    haus: haus1
