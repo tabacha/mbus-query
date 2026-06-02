@@ -113,10 +113,9 @@ class TestApiExporterPayload:
         assert isinstance(payload, list)
         assert len(payload) == 1
         p = payload[0]
-        assert p["meter_id"] == 11367181
-        assert p["energy_kwh"] == 4056
-        assert p["volume_m3"] == 373621
-        assert p["operating_hours"] == 11375
+        assert p["mbus_id"] == "11367181"
+        assert p["timestamp"] == "2026-02-20 17:05:26"
+        assert p["value"] == 4056
 
     @patch("mbus.api_export.requests.post")
     def test_acw_payload_structure(self, mock_post):
@@ -129,9 +128,9 @@ class TestApiExporterPayload:
 
         assert isinstance(payload, list)
         p = payload[0]
-        assert p["meter_id"] == 25200151
-        assert p["access_number"] == 173
-        assert p["volume_m3"] == 17957
+        assert p["mbus_id"] == "25200151"
+        assert p["timestamp"] == "2026-02-20 17:05:36"
+        assert p["value"] == 17.957
 
     @patch("mbus.api_export.requests.post")
     def test_auth_header(self, mock_post):

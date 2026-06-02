@@ -60,28 +60,17 @@ class ApiExporter:
             log.error("API-Push Fehler für meter_id=%s: %s", meter_id, e)
 
     def _build_wmz_payload(self, data):
-        """Baue JSON-Payload für WMZ-Daten."""
+        """Baue JSON-Payload für WMZ-Daten (server erwartet mbus_id/timestamp/value)."""
         return [{
-            "meter_id": int(data["meter_id"]),
-            "energy_kwh": int(data["energy_kwh"]),
-            "volume_m3": int(data["volume_m3"]),
-            "flow_temp": int(data["flow_temp"]),
-            "return_temp": int(data["return_temp"]),
-            "temp_diff": int(data["temp_diff"]),
-            "power_100w": int(data["power_100w"]),
-            "volume_flow": int(data["volume_flow"]),
-            "timestamp_meter": data.get("timestamp_meter", ""),
-            "operating_hours": int(data["operating_hours"]),
-            "error_flags": int(data.get("error_flags", 0)),
-            "timestamp_start": data["timestamp_start"],
-            "timestamp_stop": data["timestamp_stop"],
+            "mbus_id": str(data["meter_id"]),
+            "timestamp": data.get("timestamp_meter") or data["timestamp_stop"],
+            "value": int(data["energy_kwh"]),
         }]
 
     def _build_warmwater_payload(self, data):
-        """Baue JSON-Payload für Warmwasserzähler-Daten."""
+        """Baue JSON-Payload für Warmwasserzähler-Daten (volume_m3 Milli-m³ → m³)."""
         return [{
-            "meter_id": int(data["meter_id"]),
-            "access_number": int(data.get("access_number", 0)),
-            "volume_m3": int(data["volume_m3"]),
-            "timestamp_meter": data.get("timestamp_meter", ""),
+            "mbus_id": str(data["meter_id"]),
+            "timestamp": data.get("timestamp_meter") or data.get("timestamp_stop", ""),
+            "value": round(data["volume_m3"] / 1000, 3),
         }]
